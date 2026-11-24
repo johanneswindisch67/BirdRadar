@@ -6,6 +6,7 @@ from datetime import datetime
 
 import flet as ft
 
+from .basemap import ATTRIBUTION_LICENSE, STATE_BORDER, STATE_SOURCE, WATER_COLOR, WATER_SOURCE
 from .data import (
     AUSTRIA,
     CITIES,
@@ -419,33 +420,53 @@ class BirdRadar:
 
     def radar_card(self, hits):
         categories = status_counts(present_species(hits))
-        legend = ft.Row(
+        map_legend = ft.Row(
             [
                 ft.Row([dot(LIME), text("Your location", 12, LIGHT_MOSS)], tight=True, spacing=7),
-                *[
-                    ft.Row(
-                        [dot(status.marker), text(code, 12, LIGHT_MOSS)],
-                        tight=True, spacing=5, tooltip=status.name,
-                    )
-                    for code, status in STATUSES.items() if code in categories
-                ],
+                ft.Row(
+                    [ft.Container(width=12, height=2, bgcolor=STATE_BORDER), text("State borders", 12, LIGHT_MOSS)],
+                    tight=True, spacing=5,
+                ),
+                ft.Row(
+                    [ft.Container(width=12, height=2, bgcolor=WATER_COLOR), text("Rivers & lakes", 12, LIGHT_MOSS)],
+                    tight=True, spacing=5,
+                ),
             ],
             wrap=True, spacing=12, run_spacing=8,
+        )
+        sighting_legend = ft.Row(
+            [
+                ft.Row(
+                    [dot(status.marker), text(code, 12, LIGHT_MOSS)],
+                    tight=True, spacing=5, tooltip=status.name,
+                )
+                for code, status in STATUSES.items() if code in categories
+            ],
+            wrap=True, spacing=12, run_spacing=8, visible=bool(categories),
         )
         return ft.Container(
             ft.Column(
                 [
                     ft.Row(
-                        [title("Range plot", 20, PAPER, expand=True),
+                        [title("Radar map", 20, PAPER, expand=True),
                          pill(f"{self.settings.radius} KM", LIME, "#2E4B3D")],
                     ),
-                    radar_plot(hits, self.settings.radius, self.active_id, self.pick_sighting),
-                    legend,
+                    radar_plot(hits, self.settings, self.active_id, self.pick_sighting),
+                    ft.Column([map_legend, sighting_legend], spacing=5),
                     text(
                         f"Showing the nearest 250 of {len(hits):,} sightings" if len(hits) > 250
                         else "Select a point for sighting details" if hits
                         else "Public observations appear here",
                         11, LIGHT_MOSS,
+                    ),
+                    ft.Text(
+                        spans=[
+                            ft.TextSpan("© Statistik Austria", url=STATE_SOURCE),
+                            ft.TextSpan(" (CC BY 4.0)", url=ATTRIBUTION_LICENSE),
+                            ft.TextSpan(" · Waterways "),
+                            ft.TextSpan("Natural Earth", url=WATER_SOURCE),
+                        ],
+                        color=LIGHT_MOSS, size=10,
                     ),
                 ],
                 spacing=10, horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
@@ -656,7 +677,7 @@ class BirdRadar:
 
     async def open_watchlist(self, _):
         selected = set(self.settings.watchlist)
-        tally = text("", 13, MOSS, weight=ft.FontWeight.W_700, expand=True)
+        tally = text("", 13, MOSS, weight=ft.FontWeight.W_700)
         catalog = ft.ListView(height=290, spacing=0)
 
         def update_tally():
@@ -697,12 +718,29 @@ class BirdRadar:
             filter_catalog(event.control.value or "")
             catalog.update()
 
+        def refresh_selection():
+            update_tally()
+            filter_catalog(search_field.value or "")
+            self.page.update()
+
+        async def select_all(_):
+            selected.update(SPECIES)
+            refresh_selection()
+
+        async def deselect_all(_):
+            selected.clear()
+            refresh_selection()
+
         async def save(_):
             self.page.pop_dialog()
             await self.update_settings(replace(
                 self.settings, watchlist=tuple(taxon_id for taxon_id in SPECIES if taxon_id in selected),
             ))
 
+        search_field = ft.TextField(
+            hint_text="Search English, German or scientific names",
+            prefix_icon=ft.Icons.SEARCH, on_change=search, dense=True,
+        )
         update_tally()
         filter_catalog("")
         self.page.show_dialog(
@@ -711,11 +749,22 @@ class BirdRadar:
                 title=title("Edit watchlist", 24),
                 content=ft.Column(
                     [
-                        ft.TextField(
-                            hint_text="Search English, German or scientific names",
-                            prefix_icon=ft.Icons.SEARCH, on_change=search, dense=True,
+                        search_field,
+                        ft.Row(
+                            [
+                                tally,
+                                ft.TextButton(
+                                    "Select all", on_click=select_all,
+                                    tooltip="Select every bird in the catalog",
+                                ),
+                                ft.TextButton(
+                                    "Deselect all", on_click=deselect_all,
+                                    tooltip="Clear every bird from the watchlist",
+                                ),
+                            ],
+                            spacing=4, wrap=True,
+                            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                         ),
-                        tally,
                         catalog,
                     ],
                     width=450, spacing=11, tight=True,

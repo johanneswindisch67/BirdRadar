@@ -6,7 +6,8 @@ import flet as ft
 import flet.canvas as cv
 import flet_charts as charts
 
-from .data import STATUSES, RadarHit
+from .basemap import map_labels, map_layers
+from .data import STATUSES, RadarHit, Settings
 
 BG = "#F3F4EE"
 PAPER = "#FFFFFF"
@@ -109,7 +110,7 @@ def distance_label(km: float) -> str:
 
 def radar_plot(
     hits: list[RadarHit],
-    radius_km: int,
+    settings: Settings,
     active_id: int | None,
     on_pick: Callable[[int], Awaitable[None]],
 ) -> ft.Control:
@@ -118,14 +119,16 @@ def radar_plot(
         plot_hits = plot_hits[:249] + [hit for hit in hits if hit.observation.id == active_id]
 
     positions: list[tuple[float, float, int]] = []
-    grid = ft.Paint(color="#3B5A4E", style=ft.PaintingStyle.STROKE, stroke_width=1)
-    grid_subtle = ft.Paint(color="#2F4F43", style=ft.PaintingStyle.STROKE, stroke_width=1)
-    marks = ft.TextStyle(size=10, color="#A5C1B0", weight=ft.FontWeight.W_600)
+    grid = ft.Paint(color="#58786B", style=ft.PaintingStyle.STROKE, stroke_width=1)
+    grid_subtle = ft.Paint(color="#446356", style=ft.PaintingStyle.STROKE, stroke_width=1)
+    marks = ft.TextStyle(size=10, color="#C8D9C9", weight=ft.FontWeight.W_600)
 
     def draw(width: float, height: float) -> list:
         cx, cy = width / 2, height / 2
         radius = max(1, min(cx, cy) - 22)
-        shapes = []
+        pixels_per_km = radius / settings.radius
+        shapes, labels = map_layers(settings.latitude, settings.longitude, width, height, pixels_per_km)
+        protected = [(cx, cy)]
         for fraction in (0.25, 0.5, 0.75, 1):
             shapes.append(cv.Circle(cx, cy, radius * fraction, grid))
         for angle in range(0, 180, 45):
@@ -139,27 +142,32 @@ def radar_plot(
             ("E", cx + radius + 12, cy),
         ):
             shapes.append(cv.Text(x, y, label, style=marks, alignment=ft.Alignment.CENTER))
+            protected.append((x, y))
         for fraction in (0.5, 1):
-            shapes.append(cv.Text(cx + 6, cy + fraction * radius - 14, f"{fraction * radius_km:g} km", style=marks))
+            x, y = cx + 6, cy + fraction * radius - 14
+            shapes.append(cv.Text(x, y, f"{fraction * settings.radius:g} km", style=marks))
+            protected.append((x + 14, y + 5))
 
         positions.clear()
+        markers = []
         for hit in sorted(plot_hits, key=lambda item: item.observation.id == active_id):
-            distance = radius * hit.distance / radius_km
+            distance = pixels_per_km * hit.distance
             x = cx + math.sin(hit.bearing) * distance
             y = cy - math.cos(hit.bearing) * distance
             observation = hit.observation
             positions.append((x, y, observation.id))
+            protected.append((x, y))
             color = STATUSES[observation.species.status].marker
             active = observation.id == active_id
-            shapes.extend(
+            markers.extend(
                 [
                     cv.Circle(x, y, 11 if active else 7, ft.Paint(color=ft.Colors.with_opacity(0.22, color))),
                     cv.Circle(x, y, 5.5 if active else 3.5, ft.Paint(color=color)),
                 ]
             )
-        shapes.append(cv.Circle(cx, cy, 7, ft.Paint(color=ft.Colors.with_opacity(0.23, LIME))))
-        shapes.append(cv.Circle(cx, cy, 3, ft.Paint(color=LIME)))
-        return shapes
+        markers.append(cv.Circle(cx, cy, 7, ft.Paint(color=ft.Colors.with_opacity(0.23, LIME))))
+        markers.append(cv.Circle(cx, cy, 3, ft.Paint(color=LIME)))
+        return shapes + map_labels(labels, width, height, protected) + markers
 
     async def resized(event: cv.CanvasResizeEvent):
         event.control.shapes = draw(event.width, event.height)
@@ -172,10 +180,16 @@ def radar_plot(
             if math.hypot(x - px, y - py) <= 12:
                 await on_pick(record_id)
 
-    return ft.GestureDetector(
-        content=cv.Canvas(height=315, on_resize=resized, resize_interval=75),
-        mouse_cursor=ft.MouseCursor.CLICK if hits else ft.MouseCursor.BASIC,
-        on_tap_down=tapped,
+    return ft.Container(
+        ft.GestureDetector(
+            content=cv.Canvas(height=315, on_resize=resized, resize_interval=75),
+            mouse_cursor=ft.MouseCursor.CLICK if hits else ft.MouseCursor.BASIC,
+            exclude_from_semantics=True,
+            on_tap_down=tapped,
+        ),
+        bgcolor="#19382F",
+        border_radius=10,
+        clip_behavior=ft.ClipBehavior.HARD_EDGE,
     )
 
 

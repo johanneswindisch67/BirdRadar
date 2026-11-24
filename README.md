@@ -16,7 +16,7 @@ Pass `--demo` to use sample data or `--web` to open the app in a local browser. 
 
 ## Features
 
-- **Field radar.** Build a watchlist from 39 birds. Set a center using an Austrian city or custom coordinates, choose a radius from 5 to 250 km, and show sightings from the past 7, 14, or 30 days. The app refreshes every five minutes in live mode. Select a sighting or a point on the range plot to view its details.
+- **Field radar.** Build a watchlist from 39 birds. Set a center using an Austrian city or custom coordinates, choose a radius from 5 to 250 km, and show sightings from the past 7, 14, or 30 days. The offline radar map shows Austrian state borders, major rivers, and lakes. Select a sighting or a point on the map to view its details. The app refreshes every five minutes in live mode.
 - **Migration trends.** Explore monthly report totals for one species or the entire watchlist across Austria. Choose 12, 24, or 36 completed months. Hover over or tap the line to see a month's count.
 - **Austrian Red List.** The bar chart counts each detected species once. Select a bar to filter the species list. Categories describe breeding populations in Austria, so a migrant can still be observed even if its Austrian breeding population is classified as regionally extinct.
 
@@ -26,3 +26,5 @@ The watchlist, radar settings, and data mode are saved locally on the device or 
 
 - [iNaturalist API](https://api.inaturalist.org/v1/docs/) supplies research-grade reports. Live mode needs an internet connection and uses the public API without an API key. The radar uses public, unobscured coordinates and filters them with great-circle distance. Trend counts reflect reporting effort as well as seasonal activity.
 - The bundled catalog uses the [Austrian Environment Agency's 2017 breeding-bird Red List](https://www.umweltbundesamt.at/umweltthemen/naturschutz/rotelisten/rote-listen-gefaehrdeter-tierarten/voegel), based on the assessment by Dvorak et al. The catalog matches assessment entries to iNaturalist taxa by scientific name, including the synonym `Anas querquedula` for `Spatula querquedula`.
+- The basemap uses ÖSTAT NUTS 2 boundaries dated January 2026. BirdRadar simplified the geometries for display. Datenquelle: Statistik Austria – data.statistik.gv.at. [Regional boundaries](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_REG_SRV_1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- River and lake geometries are selected and clipped from [Natural Earth's public-domain 1:10m physical vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/).
