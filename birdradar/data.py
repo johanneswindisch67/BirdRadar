@@ -73,6 +73,20 @@ with Path(__file__).with_name("species.csv").open(encoding="utf-8", newline="") 
         for row in csv.DictReader(file)
     }
 
+
+@dataclass(frozen=True)
+class BirdPhoto:
+    asset: str
+    creator: str
+    source_url: str
+    license_name: str
+    license_url: str
+
+
+with Path(__file__).with_name("photo_credits.json").open(encoding="utf-8") as file:
+    BIRD_PHOTOS = {int(taxon_id): BirdPhoto(**photo) for taxon_id, photo in json.load(file).items()}
+
+
 DEFAULT_WATCHLIST = (4733, 4857, 5267, 6937, 11901)
 
 

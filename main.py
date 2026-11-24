@@ -1,4 +1,5 @@
 import argparse
+from pathlib import Path
 
 import flet as ft
 
@@ -24,6 +25,7 @@ def main():
         name="birdradar",
         host="127.0.0.1" if args.web else None,
         view=ft.AppView.WEB_BROWSER if args.web else ft.AppView.FLET_APP,
+        assets_dir=str(Path(__file__).resolve().with_name("assets")),
         no_cdn=True,
     )
 

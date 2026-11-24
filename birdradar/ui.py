@@ -7,7 +7,7 @@ import flet.canvas as cv
 import flet_charts as charts
 
 from .basemap import map_labels, map_layers
-from .data import STATUSES, RadarHit, Settings
+from .data import BIRD_PHOTOS, STATUSES, BirdPhoto, RadarHit, Settings, Species
 
 BG = "#F3F4EE"
 PAPER = "#FFFFFF"
@@ -31,7 +31,7 @@ def title(value: str, size: int = 21, color: str = INK, **kwargs):
     return text(value, size, color, weight=ft.FontWeight.W_700, **kwargs)
 
 
-def panel(content: ft.Control, padding: int = 22, **kwargs) -> ft.Container:
+def panel(content: ft.Control, padding: int | ft.Padding = 22, **kwargs) -> ft.Container:
     return ft.Container(
         content, padding=padding, bgcolor=PAPER, border=ft.Border.all(1, LINE),
         border_radius=ROUNDING, **kwargs,
@@ -190,6 +190,49 @@ def radar_plot(
         bgcolor="#19382F",
         border_radius=10,
         clip_behavior=ft.ClipBehavior.HARD_EDGE,
+    )
+
+
+def photo_credit(photo: BirdPhoto, *, label: str = "Photo by", size: int = 10) -> ft.Text:
+    return ft.Text(
+        spans=[
+            ft.TextSpan(f"{label} {photo.creator}", url=photo.source_url),
+            ft.TextSpan(" · "),
+            ft.TextSpan(photo.license_name, url=photo.license_url),
+        ],
+        color=MUTED, size=size,
+    )
+
+
+def species_photo_panel(species: Species, label: str, on_photo_click, *, col=12) -> ft.Container:
+    photo = BIRD_PHOTOS[species.taxon_id]
+    return panel(
+        ft.Row(
+            [
+                ft.Column(
+                    [
+                        text(label, 13, MUTED),
+                        title(species.english, 16),
+                        text(species.scientific, 11, MUTED, italic=True),
+                        photo_credit(photo),
+                    ],
+                    spacing=2, expand=True,
+                ),
+                ft.TextButton(
+                    ft.Image(
+                        src=photo.asset, width=90, height=64, fit=ft.BoxFit.CONTAIN,
+                        border_radius=8, semantics_label=f"Enlarge photo of {species.english}",
+                        error_content=ft.Icon(ft.Icons.PHOTO_OUTLINED, color=MUTED),
+                    ),
+                    width=90, height=64,
+                    style=ft.ButtonStyle(padding=0, shape=ft.RoundedRectangleBorder(radius=8)),
+                    data=species.taxon_id, tooltip=f"Enlarge photo of {species.english}",
+                    on_click=on_photo_click,
+                ),
+            ],
+            spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
+        padding=ft.Padding.symmetric(horizontal=16, vertical=10), col=col,
     )
 
 

@@ -9,6 +9,7 @@ import flet as ft
 from .basemap import ATTRIBUTION_LICENSE, STATE_BORDER, STATE_SOURCE, WATER_COLOR, WATER_SOURCE
 from .data import (
     AUSTRIA,
+    BIRD_PHOTOS,
     CITIES,
     MAX_RADIUS,
     MIN_RADIUS,
@@ -21,6 +22,7 @@ from .data import (
     WINDOWS,
     FeedError,
     Settings,
+    Species,
     austria_today,
     completed_months,
     monthly_counts,
@@ -50,8 +52,10 @@ from .ui import (
     metric,
     migration_line,
     panel,
+    photo_credit,
     pill,
     radar_plot,
+    species_photo_panel,
     status_badge,
     text,
     title,
@@ -63,7 +67,7 @@ PAGE_SIZE = 5
 NAVIGATION = {
     "radar": ("Field radar", ft.Icons.RADAR, "Recent sightings near your chosen location."),
     "trends": ("Migration trends", ft.Icons.SHOW_CHART, "Monthly sighting reports across Austria."),
-    "red-list": ("Austrian Red List", ft.Icons.ECO_OUTLINED, "Conservation status of species currently on your radar."),
+    "red-list": ("Austrian Red List", ft.Icons.ECO_OUTLINED, "Photos and conservation status for your watchlist."),
 }
 THREE_COL = {"xs": 12, "sm": 4}
 
@@ -85,6 +89,7 @@ class BirdRadar:
         self.sighting_sort = "nearest"
         self.active_id = None
         self.status_filter = None
+        self.red_list_in_range = False
         self.month_count = 12
         self.trend_species = None
         self.history_cache = {}
@@ -491,6 +496,11 @@ class BirdRadar:
         )
         rows = [ft.Row([title("Nearby sightings", 20, expand=True), order])]
         if hits:
+            selected_hit = next((hit for hit in hits if hit.observation.id == self.active_id), None)
+            if selected_hit:
+                rows.append(species_photo_panel(
+                    selected_hit.observation.species, "Selected sighting", self.show_bird_photo,
+                ))
             ordered = (
                 sorted(hits, key=lambda hit: (hit.observation.observed_on, -hit.distance), reverse=True)
                 if self.sighting_sort == "newest" else hits
@@ -575,7 +585,14 @@ class BirdRadar:
         self.render()
         item = hit.observation
         species = item.species
+        photo = BIRD_PHOTOS[species.taxon_id]
         controls = [
+            ft.Image(
+                src=photo.asset, height=180, fit=ft.BoxFit.CONTAIN,
+                border_radius=8, semantics_label=f"Species photo of {species.english}",
+                error_content=text("Photo unavailable", 13, MUTED),
+            ),
+            photo_credit(photo, label="Species photo by", size=11),
             text(f"{species.scientific} · {species.german}", 13, MUTED, italic=True),
             text(f"{item.observed_on:%d %B %Y} · {item.place}"),
             text(f"{distance_label(hit.distance)} from {self.settings.center_name}"),
@@ -590,8 +607,12 @@ class BirdRadar:
         self.page.show_dialog(
             ft.AlertDialog(
                 title=title(species.english, 25),
-                content=ft.Column(controls, spacing=11, tight=True, width=350),
+                content=ft.Column(
+                    controls, spacing=11, tight=True, width=350,
+                    horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+                ),
                 actions=actions,
+                scrollable=True,
             )
         )
 
@@ -815,12 +836,17 @@ class BirdRadar:
         )
         total = sum(counts) if counts else 0
         peak = months[counts.index(max(counts))].strftime("%b %Y") if counts and total else "–"
+        species_metric = (
+            species_photo_panel(SPECIES[ids[0]], "Species in view", self.show_bird_photo, col=THREE_COL)
+            if len(ids) == 1
+            else metric("Species in view", str(len(ids)), ft.Icons.ECO_OUTLINED, THREE_COL)
+        )
         metrics = ft.ResponsiveRow(
             [
                 metric("Reports in period", f"{total:,}" if counts is not None else "–",
                        ft.Icons.FORMAT_LIST_BULLETED, THREE_COL),
                 metric("Peak month", peak, ft.Icons.TRENDING_UP, THREE_COL),
-                metric("Species in view", str(len(ids)), ft.Icons.ECO_OUTLINED, THREE_COL),
+                species_metric,
             ],
             spacing=14, run_spacing=12,
         )
@@ -855,16 +881,37 @@ class BirdRadar:
 
     def red_list_view(self):
         present = present_species(self.hits or [])
-        counts = status_counts(present)
-        total = len(present)
+        scoped_birds = present if self.red_list_in_range else [
+            item for item in SPECIES.values() if item.taxon_id in self.settings.watchlist
+        ]
+        counts = status_counts(scoped_birds)
+        total = len(scoped_birds)
         threatened = sum(counts[code] for code in THREATENED)
+        scope_available = not self.red_list_in_range or self.hits is not None
+        if self.status_filter not in counts:
+            self.status_filter = None
+
+        async def change_view(event):
+            self.red_list_in_range = "in-range" in event.control.selected
+            self.status_filter = None
+            self.render()
+
+        scope = ft.Row([
+            ft.SegmentedButton(
+                segments=[ft.Segment("watchlist", label="Watchlist"), ft.Segment("in-range", label="In range")],
+                selected=["in-range" if self.red_list_in_range else "watchlist"],
+                show_selected_icon=False,
+                on_change=change_view,
+            ),
+        ])
         metrics = ft.ResponsiveRow(
             [
-                metric("Species detected", str(total) if self.hits is not None else "–",
+                metric("Species detected" if self.red_list_in_range else "Species on watchlist",
+                       str(total) if scope_available else "–",
                        ft.Icons.ECO_OUTLINED, THREE_COL),
-                metric("Threatened species", str(threatened) if self.hits is not None else "–",
+                metric("Threatened species", str(threatened) if scope_available else "–",
                        ft.Icons.MONITOR_HEART_OUTLINED, THREE_COL),
-                metric("Categories represented", str(len(counts)) if self.hits is not None else "–",
+                metric("Categories represented", str(len(counts)) if scope_available else "–",
                        ft.Icons.BAR_CHART, THREE_COL),
             ],
             spacing=14, run_spacing=12,
@@ -879,7 +926,7 @@ class BirdRadar:
 
         distribution = [
             title("Status distribution", 20),
-            text("Counts are per species. Select a category to filter the list.", 13, MUTED),
+            text("Select a conservation category to filter the photos.", 13, MUTED),
         ]
         if total:
             distribution.extend(
@@ -887,49 +934,52 @@ class BirdRadar:
                 for code in STATUSES if counts[code]
             )
         else:
-            message = "Species appear when your radar finds sightings in range."
-            if self.hits is None:
+            if not self.red_list_in_range:
+                message = "Use Edit watchlist to choose birds to summarize."
+            elif not scope_available:
                 message = "Refresh to check the radar." if self.radar_error else "Waiting for radar data."
+            else:
+                message = "Species appear when your radar finds sightings in range."
             distribution.append(empty_state(ft.Icons.ECO_OUTLINED, "No species to summarize", message))
         distribution.append(
             ft.TextButton("Austrian breeding-bird Red List (2017)",
                           icon=ft.Icons.OPEN_IN_NEW, url=RED_LIST_URL)
         )
 
-        if self.status_filter not in counts:
-            self.status_filter = None
+        birds = scoped_birds
+        if self.status_filter:
+            birds = [item for item in birds if item.status == self.status_filter]
+        present_ids = {item.taxon_id for item in present}
+
         species_rows = [
             ft.Row(
                 [
-                    title("Species in range", 20, expand=True),
-                    ft.TextButton("Clear filter", on_click=clear_filter,
-                                  visible=self.status_filter is not None),
+                    title("Birds in range" if self.red_list_in_range else "Birds on your list", 20, expand=True),
+                    pill(f"{len(birds)} species" if scope_available else "–"),
                 ]
             ),
         ]
         if self.status_filter:
-            species_rows.append(text(STATUSES[self.status_filter].name, 13, MUTED))
-        for item in present:
-            if self.status_filter and item.status != self.status_filter:
-                continue
             species_rows.append(
-                ft.Container(
-                    ft.Row(
-                        [
-                            ft.Column(
-                                [text(item.english, 14, weight=ft.FontWeight.W_700),
-                                 text(item.scientific, 12, MUTED, italic=True)],
-                                spacing=2, expand=True,
-                            ),
-                            status_badge(item.status),
-                        ],
-                        spacing=10,
-                    ),
-                    padding=10, bgcolor="#F6F8F3", border_radius=8,
+                ft.Row(
+                    [text(STATUSES[self.status_filter].name, 13, MUTED, expand=True),
+                     ft.TextButton("Clear filter", on_click=clear_filter)],
                 )
             )
-        if not present:
-            species_rows.append(text("No matching observations to list.", 13, MUTED))
+        if birds:
+            species_rows.append(text("Select a bird to view its photo and credits.", 12, MUTED))
+            species_rows.extend(
+                self.red_list_bird(item, not self.red_list_in_range and item.taxon_id in present_ids)
+                for item in birds
+            )
+        else:
+            if not self.red_list_in_range:
+                message = "Use Edit watchlist to choose birds to display."
+            elif scope_available:
+                message = "No matching observations to list."
+            else:
+                message = "Radar results are unavailable." if self.radar_error else "Waiting for radar data."
+            species_rows.append(text(message, 13, MUTED))
         columns = ft.ResponsiveRow(
             [
                 panel(ft.Column(distribution, spacing=10, horizontal_alignment=ft.CrossAxisAlignment.STRETCH),
@@ -939,7 +989,66 @@ class BirdRadar:
             ],
             spacing=14, run_spacing=14,
         )
-        return [self.radar_scope(), self.banner(), metrics, columns]
+        return [self.radar_scope(), self.banner(), scope, metrics, columns]
+
+    async def show_bird_photo(self, event):
+        item = SPECIES[event.control.data]
+        photo = BIRD_PHOTOS[item.taxon_id]
+        self.page.show_dialog(
+            ft.AlertDialog(
+                title=title(item.english, 24),
+                content=ft.Column(
+                    [
+                        ft.Image(
+                            src=photo.asset, height=235, fit=ft.BoxFit.CONTAIN,
+                            semantics_label=f"Photo of {item.english}",
+                            error_content=text("Photo unavailable", 13, MUTED),
+                        ),
+                        text(f"{item.scientific} · {item.german}", 13, MUTED, italic=True),
+                        text(f"Photo by {photo.creator}", 13),
+                        ft.Text(
+                            spans=[ft.TextSpan(photo.license_name, url=photo.license_url)],
+                            color=MOSS, size=12,
+                        ),
+                    ],
+                    width=410, spacing=10, tight=True,
+                    horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+                ),
+                actions=[
+                    ft.TextButton("Original photo", icon=ft.Icons.OPEN_IN_NEW, url=photo.source_url),
+                    ft.TextButton("Close", on_click=self.close_dialog),
+                ],
+            )
+        )
+
+    def red_list_bird(self, item: Species, detected: bool) -> ft.Container:
+        photo = BIRD_PHOTOS[item.taxon_id]
+        return ft.Container(
+            ft.Row(
+                [
+                    ft.Image(
+                        src=photo.asset, width=114, height=84, fit=ft.BoxFit.COVER,
+                        border_radius=8, exclude_from_semantics=True,
+                        error_content=ft.Icon(ft.Icons.PHOTO_OUTLINED, color=MUTED),
+                    ),
+                    ft.Column(
+                        [
+                            title(item.english, 15),
+                            text(item.scientific, 12, MUTED, italic=True),
+                            ft.Row(
+                                [status_badge(item.status), text("In range", 11, MOSS, visible=detected)],
+                                wrap=True, spacing=7, run_spacing=4,
+                            ),
+                        ],
+                        spacing=4, expand=True,
+                    ),
+                ],
+                spacing=11,
+            ),
+            padding=8, bgcolor="#F6F8F3", border_radius=10,
+            tooltip=f"View photo of {item.english}", data=item.taxon_id,
+            on_click=self.show_bird_photo, ink=True,
+        )
 
     def status_bar(self, code, count, total, on_select):
         status = STATUSES[code]
