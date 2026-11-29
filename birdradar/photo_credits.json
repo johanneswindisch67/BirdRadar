@@ -271,5 +271,460 @@
     "source_url": "https://www.inaturalist.org/photos/601229857",
     "license_name": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "6930": {
+    "asset": "birds/6930.jpg",
+    "creator": "Ron Pasieczna",
+    "source_url": "https://www.inaturalist.org/photos/45796333",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "12716": {
+    "asset": "birds/12716.jpg",
+    "creator": "Alexis Tinker-Tsavalas",
+    "source_url": "https://www.inaturalist.org/photos/31623395",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "203153": {
+    "asset": "birds/203153.jpg",
+    "creator": "William Stephens",
+    "source_url": "https://www.inaturalist.org/photos/248486891",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "472766": {
+    "asset": "birds/472766.jpg",
+    "creator": "Thorsten Hackbarth",
+    "source_url": "https://www.inaturalist.org/photos/176132490",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "10070": {
+    "asset": "birds/10070.jpg",
+    "creator": "William Stephens",
+    "source_url": "https://www.inaturalist.org/photos/112941859",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "17871": {
+    "asset": "birds/17871.jpg",
+    "creator": "Paolo Zucca",
+    "source_url": "https://www.inaturalist.org/photos/11783387",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "204472": {
+    "asset": "birds/204472.jpg",
+    "creator": "Christoph Moning",
+    "source_url": "https://www.inaturalist.org/photos/337150135",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "144849": {
+    "asset": "birds/144849.jpg",
+    "creator": "Paolo Zucca",
+    "source_url": "https://www.inaturalist.org/photos/13710842",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "13858": {
+    "asset": "birds/13858.jpg",
+    "creator": "Esteban Poveda",
+    "source_url": "https://www.inaturalist.org/photos/136543105",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "4954": {
+    "asset": "birds/4954.jpg",
+    "creator": "Frank Sengpiel",
+    "source_url": "https://www.inaturalist.org/photos/73516715",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "13000": {
+    "asset": "birds/13000.jpg",
+    "creator": "SteveM4560",
+    "source_url": "https://www.inaturalist.org/photos/628848727",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "9398": {
+    "asset": "birds/9398.jpg",
+    "creator": "Susan Marley",
+    "source_url": "https://www.inaturalist.org/photos/178913176",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "13094": {
+    "asset": "birds/13094.jpg",
+    "creator": "Codrin Bucur",
+    "source_url": "https://www.inaturalist.org/photos/178726360",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "13695": {
+    "asset": "birds/13695.jpg",
+    "creator": "Kim, Hyun-tae",
+    "source_url": "https://www.inaturalist.org/photos/2653533",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "3048": {
+    "asset": "birds/3048.jpg",
+    "creator": "Alexis Lours",
+    "source_url": "https://www.inaturalist.org/photos/152647880",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "14824": {
+    "asset": "birds/14824.jpg",
+    "creator": "Saskia Kollegger",
+    "source_url": "https://www.inaturalist.org/photos/323111980",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "7018": {
+    "asset": "birds/7018.jpg",
+    "creator": "bitsnbirds",
+    "source_url": "https://www.inaturalist.org/photos/206341518",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "14850": {
+    "asset": "birds/14850.jpg",
+    "creator": "Shiva Shenoy",
+    "source_url": "https://www.inaturalist.org/photos/365984069",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "13851": {
+    "asset": "birds/13851.jpg",
+    "creator": "Radu Teodoreanu",
+    "source_url": "https://www.inaturalist.org/photos/608112754",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "7004": {
+    "asset": "birds/7004.jpg",
+    "creator": "Tristan Haab",
+    "source_url": "https://www.inaturalist.org/photos/196909172",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "15282": {
+    "asset": "birds/15282.jpg",
+    "creator": "famkoe",
+    "source_url": "https://www.inaturalist.org/photos/525777329",
+    "license_name": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "144510": {
+    "asset": "birds/144510.jpg",
+    "creator": "Alexis Lours",
+    "source_url": "https://www.inaturalist.org/photos/372060792",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "204496": {
+    "asset": "birds/204496.jpg",
+    "creator": "Nigel Voaden",
+    "source_url": "https://www.inaturalist.org/photos/14518648",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "4270": {
+    "asset": "birds/4270.jpg",
+    "creator": "Carles Pastor",
+    "source_url": "https://www.inaturalist.org/photos/6200218",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "201282": {
+    "asset": "birds/201282.jpg",
+    "creator": "Alexis Lours",
+    "source_url": "https://www.inaturalist.org/photos/171773229",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "2969": {
+    "asset": "birds/2969.jpg",
+    "creator": "Radu Teodoreanu",
+    "source_url": "https://www.inaturalist.org/photos/614430450",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "7278": {
+    "asset": "birds/7278.jpg",
+    "creator": "Saryu Mae 前 朝琉",
+    "source_url": "https://www.inaturalist.org/photos/657798489",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "145360": {
+    "asset": "birds/145360.jpg",
+    "creator": "Aissa Djamel Filali",
+    "source_url": "https://www.inaturalist.org/photos/24802794",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "482": {
+    "asset": "birds/482.jpg",
+    "creator": "Alexis Lours",
+    "source_url": "https://www.inaturalist.org/photos/524130502",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "7046": {
+    "asset": "birds/7046.jpg",
+    "creator": "Wouter Koch",
+    "source_url": "https://www.inaturalist.org/photos/3281939",
+    "license_name": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "8088": {
+    "asset": "birds/8088.jpg",
+    "creator": "Rhys",
+    "source_url": "https://www.inaturalist.org/photos/626375216",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "144455": {
+    "asset": "birds/144455.jpg",
+    "creator": "William Harland",
+    "source_url": "https://www.inaturalist.org/photos/525481634",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "891696": {
+    "asset": "birds/891696.jpg",
+    "creator": "bitsnbirds",
+    "source_url": "https://www.inaturalist.org/photos/199815492",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "144243": {
+    "asset": "birds/144243.jpg",
+    "creator": "Andrea Poggi",
+    "source_url": "https://www.inaturalist.org/photos/242668015",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "144823": {
+    "asset": "birds/144823.jpg",
+    "creator": "Ксения Волянская",
+    "source_url": "https://www.inaturalist.org/photos/600015216",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "12038": {
+    "asset": "birds/12038.jpg",
+    "creator": "SteveM4560",
+    "source_url": "https://www.inaturalist.org/photos/424066109",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "8350": {
+    "asset": "birds/8350.jpg",
+    "creator": "Dario Taraborelli",
+    "source_url": "https://www.inaturalist.org/photos/147054199",
+    "license_name": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "117016": {
+    "asset": "birds/117016.jpg",
+    "creator": "egorbirder",
+    "source_url": "https://www.inaturalist.org/photos/139507789",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "144809": {
+    "asset": "birds/144809.jpg",
+    "creator": "Gergely Nigg",
+    "source_url": "https://www.inaturalist.org/photos/123815774",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "9195": {
+    "asset": "birds/9195.jpg",
+    "creator": "Diego González Dopico",
+    "source_url": "https://www.inaturalist.org/photos/500177041",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "9462": {
+    "asset": "birds/9462.jpg",
+    "creator": "Andrew Bazdyrev",
+    "source_url": "https://www.inaturalist.org/photos/112027404",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "4208": {
+    "asset": "birds/4208.jpg",
+    "creator": "Diego González Dopico",
+    "source_url": "https://www.inaturalist.org/photos/488841127",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "12735": {
+    "asset": "birds/12735.jpg",
+    "creator": "Frank Sengpiel",
+    "source_url": "https://www.inaturalist.org/photos/256398718",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "17835": {
+    "asset": "birds/17835.jpg",
+    "creator": "SteveM4560",
+    "source_url": "https://www.inaturalist.org/photos/361645525",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "13688": {
+    "asset": "birds/13688.jpg",
+    "creator": "Константин Шатилов",
+    "source_url": "https://www.inaturalist.org/photos/436240979",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "2599": {
+    "asset": "birds/2599.jpg",
+    "creator": "Frank Sengpiel",
+    "source_url": "https://www.inaturalist.org/photos/33183952",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "8029": {
+    "asset": "birds/8029.jpg",
+    "creator": "Anastasiia Samokhvalova",
+    "source_url": "https://www.inaturalist.org/photos/314501488",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "8010": {
+    "asset": "birds/8010.jpg",
+    "creator": "Mila C.",
+    "source_url": "https://www.inaturalist.org/photos/381522829",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "12971": {
+    "asset": "birds/12971.jpg",
+    "creator": "Barnaby Walters",
+    "source_url": "https://www.inaturalist.org/photos/714071372",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "5106": {
+    "asset": "birds/5106.jpg",
+    "creator": "Stanislav Murashkin",
+    "source_url": "https://www.inaturalist.org/photos/187277249",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "4835": {
+    "asset": "birds/4835.jpg",
+    "creator": "Paolo Zucca",
+    "source_url": "https://www.inaturalist.org/photos/20455456",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "336399": {
+    "asset": "birds/336399.jpg",
+    "creator": "Gergely Nigg",
+    "source_url": "https://www.inaturalist.org/photos/66946657",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "793469": {
+    "asset": "birds/793469.jpg",
+    "creator": "Frank Sengpiel",
+    "source_url": "https://www.inaturalist.org/photos/110000029",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "7122": {
+    "asset": "birds/7122.jpg",
+    "creator": "Diego González Dopico",
+    "source_url": "https://www.inaturalist.org/photos/458515851",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "9801": {
+    "asset": "birds/9801.jpg",
+    "creator": "egorbirder",
+    "source_url": "https://www.inaturalist.org/photos/187021691",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "144830": {
+    "asset": "birds/144830.jpg",
+    "creator": "Paolo Zucca",
+    "source_url": "https://www.inaturalist.org/photos/27650205",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "59202": {
+    "asset": "birds/59202.jpg",
+    "creator": "Diego González Dopico",
+    "source_url": "https://www.inaturalist.org/photos/470971328",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "7647": {
+    "asset": "birds/7647.jpg",
+    "creator": "Frank Sengpiel",
+    "source_url": "https://www.inaturalist.org/photos/72611599",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "7045": {
+    "asset": "birds/7045.jpg",
+    "creator": "Andrew Bazdyrev",
+    "source_url": "https://www.inaturalist.org/photos/330781096",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "19898": {
+    "asset": "birds/19898.jpg",
+    "creator": "Lasse W.",
+    "source_url": "https://www.inaturalist.org/photos/495660102",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "4237": {
+    "asset": "birds/4237.jpg",
+    "creator": "bko",
+    "source_url": "https://www.inaturalist.org/photos/647681640",
+    "license_name": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "20059": {
+    "asset": "birds/20059.jpg",
+    "creator": "Kim, Hyun-tae",
+    "source_url": "https://www.inaturalist.org/photos/1513765",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "20307": {
+    "asset": "birds/20307.jpg",
+    "creator": "Dean Hester",
+    "source_url": "https://www.inaturalist.org/photos/56530053",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "19848": {
+    "asset": "birds/19848.jpg",
+    "creator": "Andrew Bazdyrev",
+    "source_url": "https://www.inaturalist.org/photos/585282600",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "19910": {
+    "asset": "birds/19910.jpg",
+    "creator": "egorbirder",
+    "source_url": "https://www.inaturalist.org/photos/115750337",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
   }
 }

@@ -45,6 +45,7 @@ class Status:
     marker: str
 
 
+# Order Red List categories from highest to lowest conservation concern.
 STATUSES = {
     "RE": Status("Regionally extinct", "#574F67", "#ECE8F1", "#C8B6E3"),
     "CR": Status("Critically endangered", "#922748", "#F9E7ED", "#FF8CAC"),

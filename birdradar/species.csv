@@ -1,40 +1,105 @@
 taxon_id,english,scientific,german,status
 11901,Barn Swallow,Hirundo rustica,Rauchschwalbe,LC
 5268,Black Kite,Milvus migrans,Schwarzmilan,EN
+13000,Black Redstart,Phoenicurus ochruros,Hausrotschwanz,LC
 4736,Black Stork,Ciconia nigra,Schwarzstorch,NT
+17835,Black Woodpecker,Dryocopus martius,Schwarzspecht,LC
+144510,Black-headed Gull,Chroicocephalus ridibundus,Lachmöwe,LC
 3947,Black-tailed Godwit,Limosa limosa,Uferschnepfe,EN
+4835,Black-winged Stilt,Himantopus himantopus,Stelzenläufer,NT
+204496,Carrion Crow,Corvus corone,Aaskrähe,LC
+144823,Coal Tit,Periparus ater,Tannenmeise,LC
+204472,Common Buzzard,Buteo buteo,Mäusebussard,LC
+10070,Common Chaffinch,Fringilla coelebs,Buchfink,LC
+117016,Common Chiffchaff,Phylloscopus collybita,Zilpzalp,LC
 41,Common Crane,Grus grus,Kranich,RE
 1907,Common Cuckoo,Cuculus canorus,Kuckuck,LC
 20969,Common Hoopoe,Upupa epops,Wiedehopf,LC
+2599,Common Kingfisher,Alcedo atthis,Eisvogel,NT
+7004,Common Merganser,Mergus merganser,Gänsesäger,VU
 13079,Common Nightingale,Luscinia megarhynchos,Nachtigall,LC
+7045,Common Pochard,Aythya ferina,Tafelente,EN
+8010,Common Raven,Corvus corax,Kolkrabe,LC
 3879,Common Redshank,Tringa totanus,Rotschenkel,VU
 3978,Common Sandpiper,Actitis hypoleucos,Flussuferläufer,EN
 6638,Common Swift,Apus apus,Mauersegler,LC
 4450,Common Tern,Sterna hirundo,Flussseeschwalbe,NT
+3048,Common Wood-Pigeon,Columba palumbus,Ringeltaube,LC
 443,Corn Crake,Crex crex,Wachtelkönig,VU
+144830,Crested Tit,Lophophanes cristatus,Haubenmeise,LC
+12716,Eurasian Blackbird,Turdus merula,Amsel,LC
+15282,Eurasian Blackcap,Sylvia atricapilla,Mönchsgrasmücke,LC
+144849,Eurasian Blue Tit,Cyanistes caeruleus,Blaumeise,LC
+9462,Eurasian Bullfinch,Pyrrhula pyrrhula,Gimpel,LC
+2969,Eurasian Collared-Dove,Streptopelia decaocto,Türkentaube,LC
+482,Eurasian Coot,Fulica atra,Bläßhuhn,LC
 3896,Eurasian Curlew,Numenius arquata,Brachvogel,EN
+20059,Eurasian Eagle-Owl,Bubo bubo,Uhu,LC
 204556,Eurasian Golden Oriole,Oriolus oriolus,Pirol,LC
+144243,Eurasian Green Woodpecker,Picus viridis,Grünspecht,LC
 4643,Eurasian Hobby,Falco subbuteo,Baumfalke,LC
+336399,Eurasian Jackdaw,Coloeus monedula,Dohle,LC
+8088,Eurasian Jay,Garrulus glandarius,Eichelhäher,LC
+472766,Eurasian Kestrel,Falco tinnunculus,Turmfalke,LC
+891696,Eurasian Magpie,Pica pica,Elster,LC
+201282,Eurasian Moorhen,Gallinula chloropus,Teichhuhn,LC
+14824,Eurasian Nuthatch,Sitta europaea,Kleiber,LC
+19848,Eurasian Pygmy-Owl,Glaucidium passerinum,Sperlingskauz,LC
+5106,Eurasian Sparrowhawk,Accipiter nisus,Sperber,LC
 6937,Eurasian Teal,Anas crecca,Krickente,EN
+13851,Eurasian Tree Sparrow,Passer montanus,Feldsperling,LC
 18448,Eurasian Wryneck,Jynx torquilla,Wendehals,VU
 2191,European Bee-eater,Merops apiaster,Bienenfresser,NT
+9398,European Goldfinch,Carduelis carduelis,Stieglitz,LC
+145360,European Greenfinch,Chloris chloris,Grünling,LC
 204512,European Pied Flycatcher,Ficedula hypoleuca,Trauerschnäpper,LC
+13094,European Robin,Erithacus rubecula,Rotkehlchen,LC
+14850,European Starling,Sturnus vulgaris,Star,LC
 2938,European Turtle-Dove,Streptopelia turtur,Turteltaube,NT
 12707,Fieldfare,Turdus pilaris,Wacholderdrossel,NT
 558429,Garganey,Spatula querquedula,Knäkente,VU
+793469,Goldcrest,Regulus regulus,Wintergoldhähnchen,LC
+4270,Great Cormorant,Phalacrocorax carbo,Kormoran,EN
+4208,Great Crested Grebe,Podiceps cristatus,Haubentaucher,LC
+144455,Great Egret,Ardea alba,Silberreiher,LC
 204456,Great Reed Warbler,Acrocephalus arundinaceus,Drosselrohrsänger,LC
+17871,Great Spotted Woodpecker,Dendrocopos major,Buntspecht,LC
+203153,Great Tit,Parus major,Kohlmeise,LC
+4954,Grey Heron,Ardea cinerea,Graureiher,NT
+13688,Grey Wagtail,Motacilla cinerea,Gebirgsstelze,LC
+7018,Greylag Goose,Anser anser,Graugans,LC
+9801,Hawfinch,Coccothraustes coccothraustes,Kernbeißer,LC
 559064,Hen Harrier,Circus cyaneus,Kornweihe,CR
+13858,House Sparrow,Passer domesticus,Haussperling,LC
+4237,Little Grebe,Tachybaptus ruficollis,Zwergtaucher,NT
+20307,Long-eared Owl,Asio otus,Waldohreule,LC
+7278,Long-tailed Tit,Aegithalos caudatus,Schwanzmeise,LC
+6930,Mallard,Anas platyrhynchos,Stockente,LC
+144809,Marsh Tit,Poecile palustris,Sumpfmeise,LC
+12735,Mistle Thrush,Turdus viscivorus,Misteldrossel,LC
 5167,Montagu's Harrier,Circus pygargus,Wiesenweihe,EN
 4857,Northern Lapwing,Vanellus vanellus,Kiebitz,NT
 6933,Northern Pintail,Anas acuta,Spießente,CR
 116999,Osprey,Pandion haliaetus,Fischadler,RE
 4951,Purple Heron,Ardea purpurea,Purpurreiher,VU
 5267,Red Kite,Milvus milvus,Rotmilan,VU
+12038,Red-backed Shrike,Lanius collurio,Neuntöter,LC
+7122,Red-crested Pochard,Netta rufina,Kolbenente,NT
 4641,Red-footed Falcon,Falco vespertinus,Rotfußfalke,CR
+8029,Rook,Corvus frugilegus,Saatkrähe,LC
 11941,Sand Martin,Riparia riparia,Uferschwalbe,NT
 12748,Song Thrush,Turdus philomelos,Singdrossel,LC
+12971,Spotted Flycatcher,Muscicapa striata,Grauschnäpper,LC
+19898,Tawny Owl,Strix aluco,Waldkauz,LC
+7046,Tufted Duck,Aythya fuligula,Reiherente,LC
+19910,Ural Owl,Strix uralensis,Habichtskauz,CR
 64705,Western House Martin,Delichon urbicum,Mehlschwalbe,NT
 5173,Western Marsh Harrier,Circus aeruginosus,Rohrweihe,NT
 204545,Western Yellow Wagtail,Motacilla flava,Wiesenschafstelze,LC
 12908,Whinchat,Saxicola rubetra,Braunkehlchen,EN
 4733,White Stork,Ciconia ciconia,Weißstorch,LC
+13695,White Wagtail,Motacilla alba,Bachstelze,LC
+7647,White-throated Dipper,Cinclus cinclus,Wasseramsel,LC
+8350,Yellow-billed Chough,Pyrrhocorax graculus,Alpendohle,LC
+59202,Yellow-legged Gull,Larus michahellis,Mittelmeermöwe,VU
+9195,Yellowhammer,Emberiza citrinella,Goldammer,LC

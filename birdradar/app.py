@@ -700,6 +700,9 @@ class BirdRadar:
         selected = set(self.settings.watchlist)
         tally = text("", 13, MOSS, weight=ft.FontWeight.W_700)
         catalog = ft.ListView(height=290, spacing=0)
+        by_name = sorted(SPECIES.values(), key=lambda species: species.english.casefold())
+        status_rank = {code: rank for rank, code in enumerate(STATUSES)}
+        by_endangerment = sorted(by_name, key=lambda species: status_rank[species.status])
 
         def update_tally():
             tally.value = f"{len(selected)} selected"
@@ -713,10 +716,11 @@ class BirdRadar:
             update_tally()
             tally.update()
 
-        def filter_catalog(query):
-            tokens = query.casefold().split()
+        def filter_catalog():
+            tokens = (search_field.value or "").casefold().split()
+            ordered_species = by_endangerment if sort_order.value == "endangerment" else by_name
             catalog.controls = []
-            for species in SPECIES.values():
+            for species in ordered_species:
                 searchable = f"{species.english} {species.german} {species.scientific}".casefold()
                 if all(token in searchable for token in tokens):
                     catalog.controls.append(
@@ -735,13 +739,14 @@ class BirdRadar:
             if not catalog.controls:
                 catalog.controls.append(text("No birds match your search.", 13, MUTED))
 
-        async def search(event):
-            filter_catalog(event.control.value or "")
+        async def update_catalog(_):
+            filter_catalog()
             catalog.update()
+            await catalog.scroll_to(offset=0)
 
         def refresh_selection():
             update_tally()
-            filter_catalog(search_field.value or "")
+            filter_catalog()
             self.page.update()
 
         async def select_all(_):
@@ -759,18 +764,27 @@ class BirdRadar:
             ))
 
         search_field = ft.TextField(
-            hint_text="Search English, German or scientific names",
-            prefix_icon=ft.Icons.SEARCH, on_change=search, dense=True,
+            hint_text="Search", expand=True,
+            prefix_icon=ft.Icons.SEARCH, on_change=update_catalog, dense=True,
+        )
+        sort_order = ft.Dropdown(
+            label="Sort by", tooltip="Sort birds", value="name", width=165,
+            dense=True, text_size=13, content_padding=10,
+            options=[
+                ft.DropdownOption("name", "Name (A–Z)"),
+                ft.DropdownOption("endangerment", "Endangerment"),
+            ],
+            on_select=update_catalog,
         )
         update_tally()
-        filter_catalog("")
+        filter_catalog()
         self.page.show_dialog(
             ft.AlertDialog(
                 modal=True,
                 title=title("Edit watchlist", 24),
                 content=ft.Column(
                     [
-                        search_field,
+                        ft.Row([search_field, sort_order], spacing=8),
                         ft.Row(
                             [
                                 tally,
